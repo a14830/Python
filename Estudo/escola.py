@@ -40,7 +40,7 @@ escola = {
             "Python": 19,
             "Excel": 18,
             "SQL": 20,
-            "Extra":16
+            "Extra": 16
         },
         "contacto": {
             "email": "maria@email.com",
@@ -49,24 +49,35 @@ escola = {
     }
 }
 
+# Media idades
 media_idade_alunos = 0.0
 soma_idades = 0
+
 for aluno in escola.values():
-    soma_idades += aluno ["idade"]
+    soma_idades += aluno["idade"]
+
 media_idade_alunos = round(soma_idades / len(escola),2)
-print(media_idade_alunos)
 
+print(f"A media das idades é: {media_idade_alunos}")
+
+
+# Imprimir nome do aluno e a média
 for aluno in escola.values():
-  nome_aluno = aluno["nome"]
-  notas_aluno = []
-  for nota in aluno["notas"].values():
-     notas_aluno.append(nota)
-     media = round(sum(notas_aluno)/len(notas_aluno),2)
-     print(f"Aluno(a) {nome_aluno} teve de {media} valores")
 
-escola_porto ={}
-for chave,valor in escola.items():
-   if valor["cidade"] == "Porto":
-      escola_porto[chave] = valor
+    media_nota_aluno = 0.0
+    soma_notas = 0.0
 
-      escola_porto2 = {chave: valor for chave,valor in escola.items() if valor["cidade"]== "Porto"}
+    nome_aluno = aluno["nome"]
+
+    for nota in aluno["notas"].values():
+        soma_notas += nota
+    
+    media_nota_aluno = round(soma_notas / len(aluno["notas"]),2)
+
+    print(f"Aluno(a) {nome_aluno} teve média de {media_nota_aluno} valores")
+
+
+# Alunos do Porto
+escola_porto = {chave:valor for chave,valor in escola.items() if valor["cidade"] == "Porto"}
+
+print(escola_porto)
