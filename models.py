@@ -39,3 +39,5 @@ class Task(Base):
         self.start_date = start_date
         self.user = user
         self.state = state
+
+        
